@@ -9,7 +9,7 @@ const SacredGeometry = () => {
         animate={{ rotate: 360 }}
         transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
       >
-        <svg viewBox="0 0 400 400" className="w-full h-full opacity-10">
+        <svg viewBox="0 0 400 400" className="w-full h-full opacity-40">
           <circle
             cx="200"
             cy="200"
@@ -56,7 +56,7 @@ const SacredGeometry = () => {
         animate={{ rotate: -360 }}
         transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
       >
-        <svg viewBox="0 0 400 400" className="w-full h-full opacity-5">
+        <svg viewBox="0 0 400 400" className="w-full h-full opacity-30">
           <polygon
             points="200,20 380,300 20,300"
             fill="none"
@@ -74,8 +74,8 @@ const SacredGeometry = () => {
 
       {/* Pulsing glow */}
       <motion.div
-        className="absolute top-1/2 left-1/2 w-96 h-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/10 blur-3xl"
-        animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+        className="absolute top-1/2 left-1/2 w-96 h-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/30 blur-3xl"
+        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
     </div>

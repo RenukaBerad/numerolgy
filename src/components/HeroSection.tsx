@@ -1,60 +1,72 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Button } from "./ui/button";
 import FloatingNumbers from "./FloatingNumbers";
 import SacredGeometry from "./SacredGeometry";
-import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
+  const ref = useRef(null);
+  const { scrollY } = useScroll();
+  
+  // Parallax effects for different layers
+  const bgY = useTransform(scrollY, [0, 300], [0, 100]);
+  const contentY = useTransform(scrollY, [0, 300], [0, 50]);
+
   return (
     <section
       id="home"
+      ref={ref}
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
-      </div>
+      {/* Plain dark brown background with parallax */}
+      <motion.div
+        style={{ y: bgY }}
+        className="absolute inset-0 bg-background"
+      />
 
-      {/* Sacred Geometry Animation */}
-      <SacredGeometry />
+      {/* Sacred Geometry Animation - with parallax */}
+      <motion.div style={{ y: useTransform(scrollY, [0, 300], [0, 80]) }}>
+        <SacredGeometry />
+      </motion.div>
 
-      {/* Floating Numbers */}
-      <FloatingNumbers />
+      {/* Floating Numbers - with parallax */}
+      <motion.div style={{ y: useTransform(scrollY, [0, 300], [0, 60]) }}>
+        <FloatingNumbers />
+      </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 text-center">
+      <motion.div
+        style={{ y: contentY }}
+        className="relative z-10 container mx-auto px-4 text-center"
+      >
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="max-w-4xl mx-auto"
         >
-          {/* Decorative Element */}
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="inline-flex items-center gap-3 mb-6 px-6 py-2 rounded-full border border-secondary/30 bg-card/30 backdrop-blur-sm"
-          >
-            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-            <span className="font-raleway text-sm text-secondary/80 uppercase tracking-widest">
-              Unlock Your Destiny
-            </span>
-          </motion.div>
-
           {/* Headline */}
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
             className="font-cinzel text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
           >
-            <span className="text-foreground">Align Your Numbers.</span>
+            <motion.span
+              className="text-foreground inline-block"
+              whileHover={{ scale: 1.05, color: "#d4af37" }}
+              transition={{ duration: 0.3 }}
+            >
+              Align Your Numbers.
+            </motion.span>
             <br />
-            <span className="text-gradient-gold">Align Your Destiny.</span>
+            <motion.span
+              className="text-gradient-gold inline-block"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.3 }}
+            >
+              Align Your Destiny.
+            </motion.span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -69,22 +81,32 @@ const HeroSection = () => {
             blessed spiritual jewelry.
           </motion.p>
 
-          {/* CTA Buttons */}
+          {/* CTA Buttons with micro-interactions */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Button variant="hero" size="xl" asChild>
-              <a href="#products">Explore Sacred Jewelry</a>
-            </Button>
-            <Button variant="heroOutline" size="xl" asChild>
-              <a href="#contact">Book a Consultation</a>
-            </Button>
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+            >
+              <Button variant="hero" size="xl" asChild>
+                <a href="#products" className="cursor-pointer">
+                  <motion.span
+                    animate={{ x: [0, 5, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    Explore Sacred Jewelry
+                  </motion.span>
+                </a>
+              </Button>
+            </motion.div>
           </motion.div>
 
-          {/* Stats */}
+          {/* Stats with staggered animation */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -96,38 +118,32 @@ const HeroSection = () => {
               { number: "5000+", label: "Lives Transformed" },
               { number: "9", label: "Sacred Numbers" },
             ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="font-cinzel text-2xl md:text-3xl font-bold text-secondary">
+              <motion.div
+                key={index}
+                className="text-center cursor-pointer"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 1.2 + index * 0.1 }}
+                whileHover={{
+                  scale: 1.1,
+                  backgroundColor: "rgba(212, 175, 55, 0.1)",
+                }}
+              >
+                <motion.div
+                  className="font-cinzel text-2xl md:text-3xl font-bold text-secondary"
+                  whileHover={{ color: "#d4af37" }}
+                >
                   {stat.number}
-                </div>
+                </motion.div>
                 <div className="font-raleway text-xs md:text-sm text-muted-foreground">
                   {stat.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </motion.div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-6 h-10 rounded-full border-2 border-secondary/50 flex justify-center pt-2"
-        >
-          <motion.div
-            animate={{ opacity: [1, 0, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1.5 h-3 rounded-full bg-secondary"
-          />
-        </motion.div>
       </motion.div>
+
     </section>
   );
 };

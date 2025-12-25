@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Calculator, BookOpen, Sparkles, Trophy } from "lucide-react";
@@ -16,112 +16,159 @@ const steps = [
     number: "02",
     title: "Decode the Patterns",
     description:
-      "Ancient wisdom meets modern interpretation to uncover hidden meanings in your numbers.",
+      "Ancient wisdom meets modern interpretation to uncover hidden meanings.",
   },
   {
     icon: Sparkles,
     number: "03",
     title: "Receive Guidance",
     description:
-      "Personalized insights and recommendations aligned with your unique numeric vibrations.",
+      "Personalized insights aligned with your unique numeric vibrations.",
   },
   {
     icon: Trophy,
     number: "04",
     title: "Transform Your Life",
     description:
-      "Apply the sacred knowledge to unlock abundance, love, and purpose in your journey.",
+      "Apply sacred knowledge to unlock abundance, love, and purpose.",
   },
 ];
 
 const HowItWorksSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-120px" });
+  const { scrollYProgress } = useScroll({ target: ref });
+
+  // Timeline fill animation
+  const lineFill = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute left-0 top-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
-      <div className="absolute right-0 top-1/2 w-1/2 h-px bg-gradient-to-l from-transparent via-secondary/30 to-transparent" />
+    <section className="relative py-28 overflow-hidden bg-[#1a0f08]">
+      {/* Dark brown ambient gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#2b1608]/80 via-[#1a0f08] to-[#120a05]" />
 
-      <div className="container mx-auto px-4" ref={ref}>
-        {/* Section Header */}
+      <div className="container mx-auto px-4 relative z-10" ref={ref}>
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="text-center max-w-2xl mx-auto mb-20"
         >
-          <span className="inline-block font-raleway text-secondary uppercase tracking-widest text-sm mb-4">
+          <span className="block font-raleway text-secondary uppercase tracking-widest text-sm mb-4">
             The Sacred Process
           </span>
-          <h2 className="font-cinzel text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+
+          <h2 className="font-cinzel text-4xl md:text-5xl font-bold mb-6">
             <span className="text-foreground">How Numerology</span>{" "}
             <span className="text-gradient-gold">Transforms Lives</span>
           </h2>
+
           <p className="font-raleway text-muted-foreground text-lg">
-            A journey of self-discovery through the ancient science of numbers.
+            A guided journey through the ancient science of numbers.
           </p>
         </motion.div>
 
-        {/* Steps */}
+        {/* Timeline */}
         <div className="relative max-w-4xl mx-auto">
-          {/* Connecting line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-secondary/50 via-primary/50 to-secondary/50 hidden md:block" />
+          {/* Static timeline */}
+          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-secondary/20 hidden md:block" />
 
-          {steps.map((step, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className={`relative flex items-center gap-8 mb-12 last:mb-0 ${
-                index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              }`}
-            >
-              {/* Content Card */}
-              <div
-                className={`flex-1 glass-card rounded-2xl p-6 border border-border/50 hover:border-secondary/50 transition-all duration-300 ${
-                  index % 2 === 0 ? "md:text-right" : "md:text-left"
+          {/* Animated timeline fill */}
+          <motion.div
+            style={{ height: lineFill }}
+            className="absolute left-1/2 top-0 w-px bg-gradient-to-b from-yellow-400 via-orange-400 to-red-500 hidden md:block origin-top"
+          />
+
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 40 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{
+                  delay: index * 0.15,
+                  duration: 0.6,
+                  ease: "easeOut",
+                }}
+                className={`relative flex items-center gap-10 mb-16 ${
+                  index % 2 === 0
+                    ? "md:flex-row"
+                    : "md:flex-row-reverse"
                 }`}
               >
-                <span className="font-cinzel text-4xl font-bold text-secondary/30">
-                  {step.number}
-                </span>
-                <h3 className="font-cinzel text-xl font-semibold text-foreground mt-2 mb-2">
-                  {step.title}
-                </h3>
-                <p className="font-raleway text-muted-foreground">
-                  {step.description}
-                </p>
-              </div>
+                {/* Step Card */}
+                <motion.div
+                  whileHover={{
+                    y: -6,
+                    boxShadow: "0 20px 50px rgba(212,175,55,0.15)",
+                  }}
+                  transition={{ type: "spring", stiffness: 180, damping: 22 }}
+                  className={`flex-1 rounded-2xl p-8 bg-[#241309]/90 border border-secondary/20 ${
+                    index % 2 === 0 ? "md:text-right" : "md:text-left"
+                  }`}
+                >
+                  <span className="font-cinzel text-5xl font-bold text-secondary/20">
+                    {step.number}
+                  </span>
 
-              {/* Center Icon */}
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="relative z-10 w-16 h-16 rounded-full bg-card border-2 border-secondary flex items-center justify-center glow-gold shrink-0"
-              >
-                <step.icon className="w-7 h-7 text-secondary" />
+                  <h3 className="font-cinzel text-2xl text-foreground mt-3 mb-3">
+                    {step.title}
+                  </h3>
+
+                  <p className="font-raleway text-muted-foreground">
+                    {step.description}
+                  </p>
+                </motion.div>
+
+                {/* Icon Node */}
+                <motion.div
+                  className="relative z-10 w-16 h-16 rounded-full flex items-center justify-center border-2 border-secondary bg-[#1a0f08]"
+                  animate={{
+                    boxShadow: [
+                      "0 0 0 rgba(212,175,55,0)",
+                      "0 0 20px rgba(212,175,55,0.35)",
+                      "0 0 0 rgba(212,175,55,0)",
+                    ],
+                  }}
+                  transition={{
+                    duration: 3.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: index * 0.4,
+                  }}
+                >
+                  <Icon className="w-7 h-7 text-secondary" />
+                </motion.div>
+
+                {/* Spacer */}
+                <div className="flex-1 hidden md:block" />
               </motion.div>
-
-              {/* Spacer for layout */}
-              <div className="flex-1 hidden md:block" />
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Floating numbers decoration */}
+        {/* Floating sacred numbers (mobile-safe) */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
             <motion.span
               key={num}
-              className="absolute font-cinzel text-6xl text-secondary/5"
+              className="absolute font-cinzel text-7xl text-secondary/5"
               style={{
-                left: `${num * 10}%`,
-                top: `${(num * 20) % 80}%`,
+                left: `${num * 9}%`,
+                top: `${(num * 17) % 80}%`,
               }}
-              animate={{ opacity: [0.02, 0.08, 0.02] }}
-              transition={{ duration: 4, repeat: Infinity, delay: num * 0.3 }}
+              animate={{
+                opacity: [0.02, 0.06, 0.02],
+                y: [0, -16, 0],
+              }}
+              transition={{
+                duration: 12 + num,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
             >
               {num}
             </motion.span>

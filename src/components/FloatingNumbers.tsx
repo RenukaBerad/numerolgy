@@ -8,7 +8,7 @@ const FloatingNumbers = () => {
       {numbers.map((num, index) => (
         <motion.div
           key={num}
-          className="absolute font-cinzel text-secondary/20 font-bold select-none"
+          className="absolute font-cinzel text-secondary/60 font-bold select-none"
           style={{
             fontSize: `${Math.random() * 60 + 40}px`,
             left: `${(index * 11) + 5}%`,
@@ -17,7 +17,7 @@ const FloatingNumbers = () => {
           animate={{
             y: [-20, 20, -20],
             rotate: [-5, 5, -5],
-            opacity: [0.1, 0.25, 0.1],
+            opacity: [0.4, 0.7, 0.4],
           }}
           transition={{
             duration: 6 + index * 0.5,

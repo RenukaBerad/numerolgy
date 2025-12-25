@@ -23,7 +23,7 @@ const Footer = () => {
             "Numbers are the Universal language offered by the deity to humans as confirmation of the truth."
           </p>
           <span className="font-raleway text-sm text-secondary mt-4 block">
-            — St. Augustine of Hippo
+           
           </span>
         </motion.div>
 

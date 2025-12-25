@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
@@ -38,6 +38,7 @@ const TestimonialsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { scrollY } = useScroll();
 
   const nextTestimonial = () => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
@@ -47,10 +48,16 @@ const TestimonialsSection = () => {
     setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
 
+  // Parallax for background
+  const bgY = useTransform(scrollY, (value) => value * 0.3);
+
   return (
     <section className="relative py-24 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent" />
+      {/* Background glow with parallax */}
+      <motion.div
+        style={{ y: bgY }}
+        className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent"
+      />
 
       <div className="container mx-auto px-4" ref={ref}>
         {/* Section Header */}
@@ -60,9 +67,12 @@ const TestimonialsSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="inline-block font-raleway text-secondary uppercase tracking-widest text-sm mb-4">
+          <motion.span
+            className="inline-block font-raleway text-secondary uppercase tracking-widest text-sm mb-4"
+            whileHover={{ scale: 1.1, letterSpacing: "0.25em" }}
+          >
             Energy Experiences
-          </span>
+          </motion.span>
           <h2 className="font-cinzel text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
             <span className="text-foreground">Transformed</span>{" "}
             <span className="text-gradient-gold">Lives</span>
@@ -84,86 +94,125 @@ const TestimonialsSection = () => {
             {/* Main testimonial card */}
             <motion.div
               key={currentIndex}
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: 50, scale: 0.95 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: -50, scale: 0.95 }}
               transition={{ duration: 0.5 }}
               className="glass-card rounded-3xl p-8 md:p-12 border border-border/50 relative overflow-hidden"
+              whileHover={{
+                borderColor: "rgba(212, 175, 55, 0.5)",
+                backgroundColor: "rgba(212, 175, 55, 0.03)",
+              }}
             >
-              {/* Quote icon */}
-              <Quote className="absolute top-6 right-6 w-16 h-16 text-secondary/10" />
+              {/* Quote icon with animation */}
+              <motion.div
+                animate={{ rotate: [0, 5, -5, 0] }}
+                transition={{ duration: 4, repeat: Infinity }}
+              >
+                <Quote className="absolute top-6 right-6 w-16 h-16 text-secondary/10" />
+              </motion.div>
 
-              {/* Stars */}
+              {/* Stars with stagger animation */}
               <div className="flex gap-1 mb-6">
                 {Array.from({ length: testimonials[currentIndex].rating }).map(
                   (_, i) => (
-                    <Star
+                    <motion.div
                       key={i}
-                      className="w-5 h-5 fill-secondary text-secondary"
-                    />
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ delay: i * 0.1, type: "spring", stiffness: 200 }}
+                      whileHover={{ scale: 1.2, rotate: 360 }}
+                    >
+                      <Star
+                        className="w-5 h-5 fill-secondary text-secondary"
+                      />
+                    </motion.div>
                   )
                 )}
               </div>
 
               {/* Content */}
-              <p className="font-raleway text-lg md:text-xl text-foreground/90 leading-relaxed mb-8">
+              <motion.p
+                className="font-raleway text-lg md:text-xl text-foreground/90 leading-relaxed mb-8"
+                whileHover={{ color: "#fff" }}
+              >
                 "{testimonials[currentIndex].content}"
-              </p>
+              </motion.p>
 
-              {/* Author */}
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+              {/* Author with micro-interaction */}
+              <motion.div
+                className="flex items-center gap-4 cursor-pointer"
+                whileHover={{ x: 5 }}
+              >
+                <motion.div
+                  className="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center"
+                  whileHover={{ scale: 1.1, rotate: 360 }}
+                  transition={{ duration: 0.5 }}
+                >
                   <span className="font-cinzel text-lg font-bold text-secondary-foreground">
                     {testimonials[currentIndex].name[0]}
                   </span>
-                </div>
+                </motion.div>
                 <div>
-                  <h4 className="font-cinzel text-lg font-semibold text-foreground">
+                  <motion.h4
+                    className="font-cinzel text-lg font-semibold text-foreground"
+                    whileHover={{ color: "#d4af37" }}
+                  >
                     {testimonials[currentIndex].name}
-                  </h4>
+                  </motion.h4>
                   <p className="font-raleway text-sm text-muted-foreground">
                     {testimonials[currentIndex].role}
                   </p>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Decorative glow */}
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-32 bg-secondary/10 blur-3xl" />
+              <motion.div
+                animate={{ opacity: [0.3, 0.6, 0.3] }}
+                transition={{ duration: 4, repeat: Infinity }}
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-32 bg-secondary/10 blur-3xl"
+              />
             </motion.div>
 
             {/* Navigation */}
             <div className="flex items-center justify-center gap-4 mt-8">
-              <button
+              <motion.button
                 onClick={prevTestimonial}
                 className="w-12 h-12 rounded-full glass-card border border-border/50 flex items-center justify-center hover:border-secondary/50 transition-colors"
+                whileHover={{ scale: 1.2, rotate: -90 }}
+                whileTap={{ scale: 0.9 }}
                 aria-label="Previous testimonial"
               >
                 <ChevronLeft className="w-5 h-5 text-foreground" />
-              </button>
+              </motion.button>
 
               {/* Dots */}
               <div className="flex gap-2">
                 {testimonials.map((_, index) => (
-                  <button
+                  <motion.button
                     key={index}
                     onClick={() => setCurrentIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    className={`rounded-full transition-all duration-300 ${
                       index === currentIndex
-                        ? "bg-secondary w-6"
-                        : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                        ? "bg-secondary w-6 h-2"
+                        : "bg-muted-foreground/30 hover:bg-muted-foreground/50 w-2 h-2"
                     }`}
+                    whileHover={{ scale: 1.5 }}
+                    whileTap={{ scale: 0.9 }}
                     aria-label={`Go to testimonial ${index + 1}`}
                   />
                 ))}
               </div>
 
-              <button
+              <motion.button
                 onClick={nextTestimonial}
                 className="w-12 h-12 rounded-full glass-card border border-border/50 flex items-center justify-center hover:border-secondary/50 transition-colors"
+                whileHover={{ scale: 1.2, rotate: 90 }}
+                whileTap={{ scale: 0.9 }}
                 aria-label="Next testimonial"
               >
                 <ChevronRight className="w-5 h-5 text-foreground" />
-              </button>
+              </motion.button>
             </div>
           </div>
         </motion.div>
