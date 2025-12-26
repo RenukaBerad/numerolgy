@@ -43,9 +43,11 @@ const HowItWorksSection = () => {
   const lineFill = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section className="relative py-28 overflow-hidden bg-[#1a0f08]">
+    <section className="relative py-28 overflow-hidden bg-[#3a1412]">
       {/* Dark brown ambient gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#2b1608]/80 via-[#1a0f08] to-[#120a05]" />
+      {/* Dark brown → maroon ambient background */}
+<div className="absolute inset-0 bg-gradient-to-b from-[#2a120d]/90 via-[#1a0f08] to-[#120806]" />
+
 
       <div className="container mx-auto px-4 relative z-10" ref={ref}>
         {/* Header */}

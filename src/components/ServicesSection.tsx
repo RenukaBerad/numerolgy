@@ -6,7 +6,7 @@ import { Compass, Fingerprint, Building2, Heart } from "lucide-react";
 const services = [
   {
     icon: Compass,
-    number: "1",
+    number: " ",
     title: "Life Path Number",
     description:
       "Discover your core purpose and the path you were destined to walk. Understand your strengths, challenges, and life lessons.",
@@ -14,7 +14,7 @@ const services = [
   },
   {
     icon: Fingerprint,
-    number: "2",
+    number: " ",
     title: "Name Numerology",
     description:
       "Unlock the hidden power within your name. Learn how your name vibration influences your destiny and relationships.",
@@ -22,7 +22,7 @@ const services = [
   },
   {
     icon: Building2,
-    number: "3",
+    number: " ",
     title: "Business Numerology",
     description:
       "Align your business with cosmic energies. Find the perfect name, launch dates, and strategies for prosperity.",
@@ -30,8 +30,8 @@ const services = [
   },
   {
     icon: Heart,
-    number: "4",
-    title: "Marriage Compatibility",
+    number: " ",
+    title: "Career Numerology",
     description:
       "Discover the sacred mathematics of love. Understand your compatibility and strengthen your partnership.",
     color: "from-primary-glow to-accent",
@@ -85,85 +85,58 @@ const ServicesSection = () => {
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ scale: 1.02, y: -5 }}
-              className="group relative"
-            >
-              <motion.div
-                className="relative glass-card rounded-2xl p-8 border border-border/50 overflow-hidden transition-all duration-500 hover:border-secondary/50 hover:shadow-xl hover:shadow-secondary/10"
-                whileHover={{ borderColor: "rgba(212, 175, 55, 0.5)" }}
-              >
-                {/* Number watermark with parallax */}
-                <motion.span
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 6, repeat: Infinity }}
-                  className="absolute -top-4 -right-4 font-cinzel text-[120px] font-bold text-secondary/5 leading-none select-none group-hover:text-secondary/10 transition-colors duration-500"
-                >
-                  {service.number}
-                </motion.span>
-
-                {/* Glow effect on hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-5`}
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="relative z-10">
-                  <motion.div
-                    className="w-14 h-14 rounded-xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center mb-6"
-                    whileHover={{ scale: 1.2, rotate: 360 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <service.icon className="w-7 h-7 text-secondary" />
-                  </motion.div>
-
-                  <h3 className="font-cinzel text-xl md:text-2xl font-semibold text-foreground mb-3 group-hover:text-secondary transition-colors duration-300">
-                    {service.title}
-                  </h3>
-
-                  <p className="font-raleway text-muted-foreground leading-relaxed">
-                    {service.description}
-                  </p>
-
-                  {/* Learn more link with micro-interactions */}
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    whileHover={{ x: 5 }}
-                    className="mt-6 inline-flex items-center gap-2 text-secondary font-medium cursor-pointer group/link"
-                  >
-                    <motion.span
-                      whileHover={{ letterSpacing: "0.05em" }}
-                    >
-                      Learn More
-                    </motion.span>
-                    <motion.svg
-                      className="w-4 h-4 transition-transform group-hover/link:translate-x-1"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      whileHover={{ rotate: 90 }}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </motion.svg>
-                  </motion.div>
-                </div>
-              </motion.div>
-            </motion.div>
-          ))}
+        <div className="grid md:grid-cols-2 gap-8">
+  {services.map((service, index) => (
+    <motion.div
+      key={index}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.12 }}
+      className="relative"
+    >
+      <motion.div
+        whileHover={{ y: -6 }}
+        transition={{ type: "spring", stiffness: 180, damping: 22 }}
+        className="relative rounded-2xl bg-card border border-border/40 px-8 py-9 overflow-hidden hover:border-secondary/40"
+      >
+        {/* Subtle edge light */}
+        <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+          <div className="absolute inset-0 bg-gradient-to-br from-secondary/10 via-transparent to-transparent" />
         </div>
+
+        {/* Watermark number (very subtle) */}
+        <span className="absolute top-6 right-6 font-cinzel text-7xl text-secondary/5 select-none">
+          {service.number}
+        </span>
+
+        {/* Content */}
+        <div className="relative z-10">
+          <div className="w-12 h-12 rounded-lg bg-secondary/15 flex items-center justify-center mb-6">
+            <service.icon className="w-6 h-6 text-secondary" />
+          </div>
+
+          <h3 className="font-cinzel text-xl font-semibold text-foreground mb-3">
+            {service.title}
+          </h3>
+
+          <p className="font-raleway text-muted-foreground leading-relaxed text-sm">
+            {service.description}
+          </p>
+
+          {/* CTA */}
+          <motion.button
+            whileHover={{ x: 4 }}
+            transition={{ type: "spring", stiffness: 200 }}
+            className="mt-6 inline-flex items-center gap-2 text-secondary font-medium text-sm tracking-wide"
+          >
+            Learn more
+            <span className="text-secondary">→</span>
+          </motion.button>
+        </div>
+      </motion.div>
+    </motion.div>
+  ))}
+</div>
       </div>
     </section>
   );

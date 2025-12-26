@@ -13,29 +13,23 @@ const products = [
     name: "Sacred Destiny Ring",
     benefit: "Aligns your life path energy and attracts abundance",
     price: "₹2,999",
-    number: "7",
+    number: " ",
   },
   {
     image: ringImg,
     name: "Prosperity Bracelet",
     benefit: "Channels positive vibrations for success and wealth",
     price: "₹1,999",
-    number: "8",
+    number: " ",
   },
   {
     image: ringImg2,
     name: "Celestial Pendant",
     benefit: "Protects your aura and enhances spiritual awareness",
     price: "₹2,499",
-    number: "9",
+    number: " ",
   },
 ];
-
-// 🔮 Image vertical movement variants
-const imageVariants = {
-  initial: { y: 0 },
-  hover: { y: -24 }, // moves image upward
-};
 
 const ProductsSection = () => {
   const ref = useRef(null);
@@ -58,9 +52,9 @@ const ProductsSection = () => {
       <div ref={ref} className="relative container mx-auto px-4">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <span className="block font-raleway text-secondary uppercase tracking-widest text-sm mb-4">
@@ -73,8 +67,7 @@ const ProductsSection = () => {
           </h2>
 
           <p className="font-raleway text-muted-foreground text-lg">
-            Each piece is energized with numerological vibrations and divine
-            intention.
+            Each piece is energized with numerological vibrations and divine intention.
           </p>
         </motion.div>
 
@@ -83,34 +76,19 @@ const ProductsSection = () => {
           {products.map((product, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 70 }}
+              initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
+              transition={{ duration: 0.6, delay: index * 0.12 }}
             >
-              {/* Card */}
               <motion.div
-                initial="initial"
-                whileHover="hover"
-                className="relative rounded-2xl overflow-hidden bg-[#240b11] border border-secondary/20 hover:border-secondary/50 shadow-xl transition-all"
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="relative rounded-2xl overflow-hidden bg-[#240b11] border border-secondary/20 hover:border-secondary/40 shadow-lg"
               >
-                {/* Golden Aura */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  whileHover={{ opacity: 1 }}
-                  transition={{ duration: 0.4 }}
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.15),transparent_60%)] pointer-events-none"
-                />
+                {/* Soft Golden Aura */}
+                <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.12),transparent_60%)] pointer-events-none" />
 
-                {/* Number Badge */}
-                <motion.div
-                  whileHover={{ rotate: 360, scale: 1.2 }}
-                  transition={{ duration: 0.6 }}
-                  className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#120608] border border-secondary flex items-center justify-center"
-                >
-                  <span className="font-cinzel font-bold text-secondary">
-                    {product.number}
-                  </span>
-                </motion.div>
+                
 
                 {/* Image */}
                 <div className="relative h-72 overflow-hidden">
@@ -118,30 +96,16 @@ const ProductsSection = () => {
                     src={product.image}
                     alt={product.name}
                     className="w-full h-full object-cover"
-                    animate={{ scale: [1, 1.08, 1] }}
-                    transition={{
-                      duration: 6,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.4 }}
                   />
-
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                 </div>
 
                 {/* Content */}
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-2">
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 8,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
-                    >
-                      <Sparkles className="w-4 h-4 text-secondary" />
-                    </motion.div>
+                    <Sparkles className="w-4 h-4 text-secondary" />
                     <span className="text-xs uppercase tracking-wider text-secondary">
                       Energized & Blessed
                     </span>
@@ -173,7 +137,7 @@ const ProductsSection = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 1 }}
+          transition={{ delay: 0.8 }}
           className="text-center mt-16"
         >
           <Button variant="heroOutline" size="lg">

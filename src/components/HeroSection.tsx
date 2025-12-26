@@ -7,7 +7,7 @@ import SacredGeometry from "./SacredGeometry";
 const HeroSection = () => {
   const ref = useRef(null);
   const { scrollY } = useScroll();
-  
+
   // Parallax effects for different layers
   const bgY = useTransform(scrollY, [0, 300], [0, 100]);
   const contentY = useTransform(scrollY, [0, 300], [0, 50]);
@@ -53,8 +53,8 @@ const HeroSection = () => {
             className="font-cinzel text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
           >
             <motion.span
-              className="text-foreground inline-block"
-              whileHover={{ scale: 1.05, color: "#d4af37" }}
+              className="text-gradient-gold inline-block"
+              whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
             >
               Align Your Numbers.
@@ -74,7 +74,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="font-raleway text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
+            className="font-raleway text-lg md:text-xl text-[#e6dccf] max-w-2xl mx-auto mb-10"
           >
             Discover the ancient wisdom of numerology and harness the power of
             sacred numbers. Transform your life with personalized readings and
@@ -88,22 +88,19 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.7 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-            >
-              <Button variant="hero" size="xl" asChild>
-                <a href="#products" className="cursor-pointer">
-                  <motion.span
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    Explore Sacred Jewelry
-                  </motion.span>
-                </a>
-              </Button>
-            </motion.div>
+            <Button variant="hero" size="xl" asChild>
+              <a
+                href="#products"
+                className="group inline-flex items-center gap-2"
+              >
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  Explore Sacred Jewelry
+                </span>
+                <span className="transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                  →
+                </span>
+              </a>
+            </Button>
           </motion.div>
 
           {/* Stats with staggered animation */}
@@ -120,14 +117,10 @@ const HeroSection = () => {
             ].map((stat, index) => (
               <motion.div
                 key={index}
-                className="text-center cursor-pointer"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
+                className="text-center"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 1.2 + index * 0.1 }}
-                whileHover={{
-                  scale: 1.1,
-                  backgroundColor: "rgba(212, 175, 55, 0.1)",
-                }}
               >
                 <motion.div
                   className="font-cinzel text-2xl md:text-3xl font-bold text-secondary"
@@ -143,7 +136,6 @@ const HeroSection = () => {
           </motion.div>
         </motion.div>
       </motion.div>
-
     </section>
   );
 };

@@ -1,9 +1,21 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Send, Phone, Mail, MessageCircle } from "lucide-react";
 import { Button } from "./ui/button";
 import { useToast } from "@/hooks/use-toast";
+
+const inputBase =
+  "w-full px-4 py-3 rounded-lg bg-input border border-border focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all font-raleway text-foreground placeholder:text-muted-foreground";
+
+const fadeLeft = {
+  initial: { opacity: 0, x: -40 },
+  animate: { opacity: 1, x: 0 },
+};
+
+const fadeRight = {
+  initial: { opacity: 0, x: 40 },
+  animate: { opacity: 1, x: 0 },
+};
 
 const ContactSection = () => {
   const ref = useRef(null);
@@ -18,223 +30,158 @@ const ContactSection = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
-    setFormData({ name: "", email: "", phone: "", service: "", message: "" });
-  };
-
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    toast({
+      title: "Message sent",
+      description: "We’ll reach out within 24 hours.",
+    });
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      service: "",
+      message: "",
+    });
+  };
+
   return (
     <section id="contact" className="relative py-24 overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent" />
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent pointer-events-none" />
 
-      <div className="container mx-auto px-4" ref={ref}>
+      <div ref={ref} className="container mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left content */}
+          {/* Left */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6 }}
+            variants={fadeLeft}
+            initial="initial"
+            animate={isInView ? "animate" : "initial"}
+            transition={{ duration: 0.55 }}
           >
-            <span className="inline-block font-raleway text-secondary uppercase tracking-widest text-sm mb-4">
-              Begin Your Journey
+            <span className="font-raleway text-secondary uppercase tracking-widest text-sm mb-4 inline-block">
+              Get in Touch
             </span>
+
             <h2 className="font-cinzel text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-              <span className="text-foreground">Ready to Discover</span>
+              Ready to explore
               <br />
-              <span className="text-gradient-gold">Your Sacred Numbers?</span>
+              <span className="text-gradient-gold">your sacred numbers?</span>
             </h2>
+
             <p className="font-raleway text-muted-foreground text-lg mb-8">
-              Take the first step towards aligning your destiny. Book a personal
-              consultation or inquire about our blessed spiritual jewelry.
+              Reach out for personal consultations or inquiries about our
+              spiritually energized jewelry.
             </p>
 
-            {/* Contact methods */}
-            <div className="space-y-4 mb-8">
-              <motion.a
+            <div className="space-y-4">
+              <ContactLink
                 href="https://wa.me/919876543210"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ x: 5 }}
-                className="flex items-center gap-4 p-4 glass-card rounded-xl border border-border/50 hover:border-secondary/50 transition-colors group"
-              >
-                <div className="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
-                  <MessageCircle className="w-6 h-6 text-green-500" />
-                </div>
-                <div>
-                  <h4 className="font-cinzel text-foreground font-medium group-hover:text-secondary transition-colors">
-                    WhatsApp
-                  </h4>
-                  <p className="font-raleway text-sm text-muted-foreground">
-                    +91 98765 43210
-                  </p>
-                </div>
-              </motion.a>
+                icon={MessageCircle}
+                title="WhatsApp"
+                value="+91 98765 43210"
+                accent="green"
+              />
 
-              <motion.a
+              <ContactLink
                 href="tel:+919876543210"
-                whileHover={{ x: 5 }}
-                className="flex items-center gap-4 p-4 glass-card rounded-xl border border-border/50 hover:border-secondary/50 transition-colors group"
-              >
-                <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center">
-                  <Phone className="w-6 h-6 text-secondary" />
-                </div>
-                <div>
-                  <h4 className="font-cinzel text-foreground font-medium group-hover:text-secondary transition-colors">
-                    Phone
-                  </h4>
-                  <p className="font-raleway text-sm text-muted-foreground">
-                    +91 98765 43210
-                  </p>
-                </div>
-              </motion.a>
+                icon={Phone}
+                title="Phone"
+                value="+91 98765 43210"
+              />
 
-              <motion.a
+              <ContactLink
                 href="mailto:sacred@numerology.com"
-                whileHover={{ x: 5 }}
-                className="flex items-center gap-4 p-4 glass-card rounded-xl border border-border/50 hover:border-secondary/50 transition-colors group"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
-                  <Mail className="w-6 h-6 text-primary-glow" />
-                </div>
-                <div>
-                  <h4 className="font-cinzel text-foreground font-medium group-hover:text-secondary transition-colors">
-                    Email
-                  </h4>
-                  <p className="font-raleway text-sm text-muted-foreground">
-                    sacred@numerology.com
-                  </p>
-                </div>
-              </motion.a>
+                icon={Mail}
+                title="Email"
+                value="sacred@numerology.com"
+                accent="primary"
+              />
             </div>
           </motion.div>
 
-          {/* Right - Contact Form */}
+          {/* Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            variants={fadeRight}
+            initial="initial"
+            animate={isInView ? "animate" : "initial"}
+            transition={{ duration: 0.55, delay: 0.1 }}
           >
             <form
               onSubmit={handleSubmit}
               className="glass-card rounded-2xl p-8 border border-border/50"
             >
-              <h3 className="font-cinzel text-2xl font-semibold text-foreground mb-6">
-                Send a Message
+              <h3 className="font-cinzel text-2xl font-semibold mb-6">
+                Send a message
               </h3>
 
               <div className="space-y-5">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block font-raleway text-sm text-muted-foreground mb-2"
-                  >
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-lg bg-input border border-border focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all font-raleway text-foreground placeholder:text-muted-foreground"
-                    placeholder="Enter your name"
-                  />
-                </div>
+                <input
+                  name="name"
+                  placeholder="Your name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  className={inputBase}
+                />
 
                 <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block font-raleway text-sm text-muted-foreground mb-2"
-                    >
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 rounded-lg bg-input border border-border focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all font-raleway text-foreground placeholder:text-muted-foreground"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="block font-raleway text-sm text-muted-foreground mb-2"
-                    >
-                      Phone
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg bg-input border border-border focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all font-raleway text-foreground placeholder:text-muted-foreground"
-                      placeholder="+91 98765 43210"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="service"
-                    className="block font-raleway text-sm text-muted-foreground mb-2"
-                  >
-                    Interested In
-                  </label>
-                  <select
-                    id="service"
-                    name="service"
-                    value={formData.service}
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email address"
+                    value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg bg-input border border-border focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all font-raleway text-foreground"
-                  >
-                    <option value="">Select a service</option>
-                    <option value="life-path">Life Path Reading</option>
-                    <option value="name">Name Numerology</option>
-                    <option value="business">Business Numerology</option>
-                    <option value="marriage">Marriage Compatibility</option>
-                    <option value="jewelry">Sacred Jewelry</option>
-                  </select>
-                </div>
+                    required
+                    className={inputBase}
+                  />
 
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block font-raleway text-sm text-muted-foreground mb-2"
-                  >
-                    Your Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone (optional)"
+                    value={formData.phone}
                     onChange={handleChange}
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-lg bg-input border border-border focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all font-raleway text-foreground placeholder:text-muted-foreground resize-none"
-                    placeholder="Tell us about your inquiry..."
+                    className={inputBase}
                   />
                 </div>
+
+                <select
+                  name="service"
+                  value={formData.service}
+                  onChange={handleChange}
+                  className={inputBase}
+                >
+                  <option value="">What are you interested in?</option>
+                  <option value="life-path">Life Path Reading</option>
+                  <option value="name">Name Numerology</option>
+                  <option value="business">Business Numerology</option>
+                  <option value="marriage">Marriage Compatibility</option>
+                  <option value="jewelry">Sacred Jewelry</option>
+                </select>
+
+                <textarea
+                  name="message"
+                  rows={4}
+                  placeholder="Your message..."
+                  value={formData.message}
+                  onChange={handleChange}
+                  className={`${inputBase} resize-none`}
+                />
 
                 <Button type="submit" variant="hero" size="lg" className="w-full">
                   <Send className="w-4 h-4 mr-2" />
-                  Begin Your Journey
+                  Send message
                 </Button>
               </div>
             </form>
@@ -246,3 +193,43 @@ const ContactSection = () => {
 };
 
 export default ContactSection;
+
+/* Small helper */
+const ContactLink = ({
+  href,
+  icon: Icon,
+  title,
+  value,
+  accent,
+}: {
+  href: string;
+  icon: any;
+  title: string;
+  value: string;
+  accent?: "green" | "primary";
+}) => (
+  <motion.a
+    href={href}
+    whileHover={{ x: 4 }}
+    className="flex items-center gap-4 p-4 glass-card rounded-xl border border-border/50 hover:border-secondary/50 transition-colors group"
+  >
+    <div
+      className={`w-12 h-12 rounded-full flex items-center justify-center ${
+        accent === "green"
+          ? "bg-green-500/20"
+          : accent === "primary"
+          ? "bg-primary/20"
+          : "bg-secondary/20"
+      }`}
+    >
+      <Icon className="w-6 h-6 text-secondary" />
+    </div>
+
+    <div>
+      <h4 className="font-cinzel font-medium group-hover:text-secondary transition-colors">
+        {title}
+      </h4>
+      <p className="font-raleway text-sm text-muted-foreground">{value}</p>
+    </div>
+  </motion.a>
+);
